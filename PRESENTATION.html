@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Presentación — Administración Informática (Acordeón)</title>
+<style>
+  :root{
+    --ink:#1f2937;
+    --muted:#475569;
+    --brand:#ef6c00;
+    --paper:#ffffff;
+    --rule:#e5e7eb;
+    --ring:#ffd9b3;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+    color:var(--ink); background:var(--paper);
+    line-height:1.55;
+  }
+
+  /* Página tipo A4 */
+  .page{
+    width: 210mm; min-height: 297mm;
+    margin: 0 auto; padding: 22mm 22mm;
+    background: var(--paper);
+  }
+  .page + .page{ border-top: 1px solid var(--rule); }
+
+  /* Encabezado */
+  .hero{
+    border-left: 10px solid var(--brand);
+    padding-left: 14px;
+    margin-bottom: 12mm;
+  }
+  .hero h1{
+    margin:0 0 8px 0;
+    font-size: 32px;
+    letter-spacing:.5px;
+    text-transform: uppercase;
+  }
+  .hero .meta{
+    display:flex; flex-wrap:wrap; gap:10px 18px;
+    color:var(--muted); font-weight:600;
+  }
+  .hero .pill{
+    background:#fff3e6; color:#7c2d12; 
+    border:1px solid #ffddc2; border-radius:999px;
+    padding:6px 12px; font-weight:700;
+  }
+
+  /* Foto */
+  .photo{
+    margin-top: 14px;
+    display: flex;
+    justify-content: center;
+  }
+  .photo img{
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #ef6c00;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+
+  /* Acordeón */
+  .accordion{display:grid; gap:12px}
+  details{
+    border:1px solid var(--rule); border-radius:14px; overflow:hidden;
+    background:#fff;
+  }
+  summary{
+    list-style:none; cursor:pointer; user-select:none;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:12px; padding:14px 16px; font-weight:800; letter-spacing:.2px;
+    background:linear-gradient(#fff,#fff) padding-box,
+               linear-gradient(90deg,#ffcc80,#ffe0b2) border-box;
+  }
+  summary::-webkit-details-marker { display:none; }
+  summary:focus{ outline:2px solid var(--ring); outline-offset:4px }
+  .caret{
+    width:12px; height:12px; border-right:3px solid var(--brand); border-bottom:3px solid var(--brand);
+    transform: rotate(-45deg); transition: transform .2s ease;
+  }
+  details[open] summary .caret{ transform: rotate(45deg); }
+
+  .panel{
+    padding:14px 16px 18px 16px; border-top:1px dashed #f3d2b8;
+    background:#fffdf9;
+  }
+  .panel p{ margin:0 0 8px 0; text-align:justify }
+  .panel ul{ margin:8px 0 0 18px }
+  .panel li{ margin:6px 0 }
+
+  .rule{ height:4px; width:80px; background:var(--brand); margin: 6px 0 12px 0; border-radius:3px; display:none }
+
+  .thanks{
+    font-size:38px; font-weight:900; letter-spacing:.5px; 
+    text-transform:uppercase; text-align:center; margin-top:18mm;
+  }
+  .thanks small{display:block; font-size:18px; font-weight:600; color:var(--muted); margin-top:4mm}
+
+  /* Impresión: abrir todo */
+  @page{ size:A4; margin: 18mm }
+  @media print{
+    .page{ width:auto; min-height:auto; margin:0; padding:0 }
+    details[open] summary{ border-bottom:1px solid #eee }
+    details{ break-inside: avoid }
+  }
+
+  /* Responsive */
+  @media (max-width: 880px){
+    .page{ width:100%; padding:24px }
+    .hero h1{ font-size:26px }
+  }
+</style>
+</head>
+<body>
+
+  <!-- PÁGINA 1 -->
+  <article class="page">
+    <header class="hero">
+      <h1>INGENIERIA DE SOFTWARE</h1>
+      <div class="meta">
+        <span class="pill">Licenciatura en Informática</span>
+        <span class="pill">7° U Vespertino</span>
+      </div>
+      <div class="meta" style="margin-top:10px;">
+        <strong>JOSÉ EMANUEL MÉNDEZ VILLA</strong>
+      </div>
+
+      <!-- FOTO PRINCIPAL -->
+      <div class="photo">
+        <img src="Img/wero.jpg" alt="Foto de José Emanuel Méndez Villa">
+      </div>
+    </header>
+
+    <!-- ACORDEÓN -->
+    <div class="accordion">
+
+      <details open>
+        <summary>
+          ¿Qué es lo que espero de esta asignatura?
+          <span class="caret"></span>
+        </summary>
+        <div class="panel">
+          <p>Espero que el curso me proporcione una metodología empleada que fortalezca mi carrera profesional, considerando mis conocimientos previos y expandiéndolos.</p>
+          <p>Busco un entorno donde mis habilidades para la vida en la clasificación de pensamiento, sociales y manejo de emociones sea prioritaria, y donde pueda ser una persona de acción y disposición al servicio y aprender de mis compañeros.</p>
+          <p>Con la rápida evolución de la tecnología, espero que el curso me brinde las herramientas para comprender las últimas tendencias y aplicarlas en mi vida profesional.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          ¿Cuáles son mis pasatiempos?
+          <span class="caret"></span>
+        </summary>
+        <div class="panel">
+          <p>Principalmente me gusta el deporte: practico el futbol y el baloncesto, me gusta la naturaleza y me agradan los climas templados.</p>
+          <p>Dibujar y pintar también es uno de los gustos que me agradan desde la infancia, la pasión por todo tipo de género musical y crear mis propios beats, bailar y convivir de manera sana.</p>
+          <p>Me agrada ayudar al ser humano que cayó en las adicciones y brindarle el apoyo como a mí me lo hicieron en su momento realizando servicio con sus consejerías en adicciones.</p>
+          <p>Buscar una manera diferente de vivir en mi vida familiar; me gusta vivir cosas nuevas y diferentes, aprender de los demás, ser empático y estar en disposición.</p>
+
+          <!-- Foto adicional dentro del panel de pasatiempos -->
+          <div class="photo" style="margin-top:12px">
+            <img src="Img/rena.jpg" alt="Foto de José Emanuel Méndez Villa 2">
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          ¿A qué me comprometo en esta asignatura?
+          <span class="caret"></span>
+        </summary>
+        <div class="panel">
+          <ul>
+            <li>Tener un rendimiento académico.</li>
+            <li>Cumplir con mis deberes.</li>
+            <li>Respetar las acciones de mi profesor.</li>
+            <li>Dar a conocer y expresarme mis dudas e inquietudes acerca de la materia cordialmente.</li>
+            <li>Establecer y mantener una relación significativa con mi tutor, en un marco de respeto y amistad.</li>
+            <li>Asistir a las clases que programe, solicitar su apoyo u orientación en el momento que lo requiera.</li>
+            <li>Participar en las actividades que organice, aprender de manera autónoma y responsable.</li>
+            <li>Evaluar la tutoría con el fin de mejorar su organización.</li>
+            <li>¡Ser mejor estudiante!</li>
+          </ul>
+        </div>
+      </details>
+
+    </div>
+
+    <div class="thanks">Gracias <small>por su atención</small></div>
+  </article>
+
+<script>
+/* Acordeón: al abrir uno, cerrar los demás */
+document.querySelectorAll('.accordion details').forEach(d=>{
+  d.addEventListener('toggle', ()=>{
+    if (d.open){
+      document.querySelectorAll('.accordion details').forEach(o=>{
+        if(o!==d) o.removeAttribute('open');
+      });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
